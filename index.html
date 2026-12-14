@@ -1,0 +1,408 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#213e33"><meta name="description" content="沿溪造屋，栽花种田，在四季流转中营建自己的山谷。"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23204438'/%3E%3Ccircle cx='44' cy='15' r='8' fill='%23ee9560'/%3E%3Cpath d='M6 26Q21 32 32 12Q46 32 58 26L49 34H15ZM18 35h6v12h-6zm22 0h6v12h-6zM8 51Q18 46 32 51T56 51' fill='%23fff0c2' stroke='%23fff0c2' stroke-width='2'/%3E%3C/svg%3E"><title>溪山小筑 · 云溪谷 · V1.0</title><style>
+*{box-sizing:border-box;user-select:none}body{margin:0;overflow:hidden;color:#37493e;font:15px "Microsoft YaHei",sans-serif;background:#adcfa8}canvas{display:block;touch-action:none}aside,nav,footer,#hint,#toast{position:fixed;display:flex;align-items:center;gap:8px}aside,nav,footer,.pill{background:#fffae9f5;box-shadow:0 5px 18px #22382b35,inset 0 0 0 1px #fff9df;border-radius:20px}aside{left:2vw;top:3vh;padding:11px 18px;gap:13px}b{background:#b44930;color:ivory;border-radius:7px;padding:5px;font: bold 17px serif;line-height:1}strong{font: bold 26px KaiTi,serif;letter-spacing:4px}small{display:block;color:#747c66;font-size:11px;letter-spacing:2px}nav{right:2vw;top:3vh;padding:7px;gap:4px}button{color:inherit;border:0;background:none;font:inherit;cursor:pointer;border-radius:14px;padding:9px;transition:.16s}button:hover{background:#e6e6cc;transform:translateY(-2px)}button.on{background:#345e50;color:#fff8dc}svg{width:22px;height:22px;vertical-align:middle;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65}footer,#hint,#toast{left:50%;transform:translateX(-50%);white-space:nowrap}footer{bottom:3vh;padding:10px;gap:5px}footer button{padding:4px 5px 7px;width:min(7.4vw,85px);font-size:14px}img{display:block;width:100%;height:min(5vw,60px);object-fit:contain;filter:drop-shadow(0 3px 2px #43382327)}footer button.on{background:#e5ebd3;color:#234e40;box-shadow:inset 0 0 0 2px #507961}#hint,#toast{color:white;background:#203c32c9;border-radius:30px;font-size:13px;padding:8px 17px;bottom:calc(3vh + min(5vw,60px) + 65px);pointer-events:none}#toast{bottom:auto;top:16%;display:none}i{height:42px;width:1px;background:#c6c9ae;margin:0 3px}#tools{display:grid;grid-template-columns:auto auto;gap:1px}#tools button{width:39px;padding:7px}#tools .on{background:#345e50;color:ivory}dialog{border:0;border-radius:23px;color:inherit;background:#fff9e9;max-width:90%;padding:25px;line-height:2}dialog::backdrop{background:#152c2877}dialog button{background:#e3e8d1;margin:4px}body.clean footer,body.clean aside,body.clean #hint,body.clean nav button:not(#hide){display:none}
+@media(max-width:850px),(max-height:570px){aside,nav{scale:.73;transform-origin:top left}nav{transform-origin:top right}footer{gap:1px;padding:5px}footer button{font-size:11px;padding:2px;width:7.7vw}#tools button{width:28px;padding:3px}#hint{bottom:calc(3vh + 5vw + 41px);font-size:11px;padding:5px 10px}}
+@media(orientation:portrait){footer{flex-wrap:wrap;justify-content:center;width:96vw}footer button{width:15vw}img{height:10vw}#hint{bottom:calc(3vh + 20vw + 85px)}nav{top:calc(3vh + 59px)}footer i{display:none}}
+[hidden]{display:none!important}
+#tabs{display:grid;grid-template-columns:1fr 1fr;margin-right:4px;gap:3px}
+#tabs button{width:52px;padding:8px 2px;color:#53634b}
+#tabs .on{background:#355d4f;color:ivory}
+#tools{grid-template-columns:repeat(3,1fr)}
+#tools button{font-size:12px;width:42px;padding:7px 3px}
+#choice,#size{position:fixed;left:2vw;top:18vh;background:#fffaeaed;border-radius:14px;padding:8px;box-shadow:0 4px 15px #23392e22}
+#size{display:grid;gap:7px;padding:14px;font-size:13px}
+#label{padding:6px}input{accent-color:#3d7353;width:120px}
+nav button{font-size:13px}footer{max-width:99vw}
+body.clean #choice,body.clean #size{display:none}
+@media(max-width:950px){#tools button{width:30px;padding:4px 1px}#tabs button{width:34px;padding:6px 0}nav{scale:.78}#choice,#size{top:24vh}}
+@media(max-width:600px){nav{scale:.72;top:65px}footer{width:97vw;flex-wrap:wrap}#tabs{display:flex;width:100%;justify-content:center}#tools{display:flex}footer button{width:10vw}#hint{font-size:10px;bottom:185px}#choice,#size{top:120px}}
+#styleBox,#views{position:fixed;left:2vw;bottom:20vh;padding:16px 18px;border-radius:18px;background:#fffaeefa;box-shadow:0 6px 24px #0d30272b;font-size:14px}
+#styleBox header,#styleBox label,#kinds,#swatches{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#styleBox strong{font:600 16px "Microsoft YaHei";letter-spacing:1px}
+#styleBox label,#kinds,#swatches{margin-top:14px}
+#styleBox input{width:172px}
+#kinds button{padding:6px 12px;background:#e8e8d5}
+#kinds .active,#views .active{background:#355d4f;color:white}
+#swatches button{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 1px 3px #27291c44}
+#swatches .active{outline:2px solid #345a4c;outline-offset:2px}
+#views{top:calc(3vh + 62px);left:auto;right:2vw;padding:6px;bottom:auto}
+#views button{font-size:14px}
+#camera{min-width:66px;background:#e7ebd9}
+#camera.on{background:#345e50}
+body.clean #views,body.clean #styleBox{display:none}
+#styleBox{bottom:calc(3vh + min(5vw,60px) + 98px)}
+@media(max-height:650px){#styleBox{scale:.78;transform-origin:bottom left;bottom:115px}#choice{top:13vh}}
+@media(max-width:1150px){footer button{width:6.5vw}#tabs button{width:40px}#tools button{width:34px}}
+@media(max-width:700px){#styleBox{scale:.73;transform-origin:bottom left;bottom:190px}#views{top:115px}#choice{top:145px}nav{scale:.68}footer button{width:9vw}}
+dialog{max-height:90vh;overflow:auto}@media(max-width:850px){#bar>button{width:6.1vw}#choice{font-size:12px}}@media(max-width:600px){#bar>button{width:9vw}}
+#months{position:fixed;top:calc(3vh + 60px);right:2vw;border-radius:17px;background:#fffaee;padding:7px;box-shadow:0 6px 25px #142a2645}
+#months .active{background:#325a4d;color:white}
+body.clean #months{display:none}
+#bar>button{width:min(6.55vw,82px)}
+@media(max-width:1060px){#bar>button{width:6vw}#tabs button{width:38px}#tools button{width:32px}}
+@media(max-width:860px){nav{scale:.71}#bar>button{width:5.85vw}#tabs button{width:32px}#tools button{width:28px}}
+@media(max-width:700px){nav{top:70px;scale:.62}#months{top:116px}#bar>button{width:8.5vw}#bar{flex-wrap:wrap;justify-content:center;width:98vw}}
+#skyPanel{position:fixed;right:2vw;top:calc(3vh + 65px);width:min(356px,96vw);background:#fffbed;padding:12px 15px;border-radius:20px;box-shadow:0 12px 40px #12221d44;z-index:5;font-size:14px}
+#skyPanel[hidden],body.clean #skyPanel{display:none}
+.skyRow{display:flex;align-items:center;justify-content:space-between}
+#skyPanel button{padding:7px 8px;font-size:13px}
+#skyPanel strong{font-size:20px}#clock{font:18px Georgia;font-variant-numeric:tabular-nums}
+#hours{width:100%;margin:7px 0;accent-color:#416b58;touch-action:none}
+#skyPanel p{text-align:center;margin:8px 0 2px;color:#777c68;font-size:12px}
+#arc{position:relative;height:96px;border-radius:13px;overflow:hidden;touch-action:none;cursor:ew-resize;margin-top:6px}
+#arc i,#arc i:after{display:block;content:"";position:absolute;inset:0;clip-path:polygon(0 57%,14% 77%,29% 62%,47% 86%,70% 61%,81% 69%,100% 42%,100% 100%,0 100%);background:#36505769;pointer-events:none}
+#arc i:after{background:#163e4290;transform:scaleX(-1) translateY(11px)}
+#orb,#cloud{position:absolute;transform:translate(-50%,-50%);border-radius:50%}
+#orb{width:24px;height:24px;background:#fff8cd;box-shadow:0 0 23px 6px #ffe4abbb;z-index:1}
+#cloud{left:74%;top:44%;width:56px;height:17px;border-radius:18px;background:linear-gradient(#fff,#d3dfe3);cursor:grab;box-shadow:0 4px 9px #1234;z-index:2}
+#cloud:after,#cloud:before{content:"";position:absolute;width:26px;height:22px;top:-12px;left:11px;background:white;border-radius:50%}
+#cloud:after{width:19px;height:14px;top:-6px;left:30px}
+#cloud:active{cursor:grabbing;filter:brightness(.81)}
+@media(max-width:860px){#skyPanel{top:110px;transform-origin:top right;scale:.82}}
+@media(max-width:980px){nav{scale:.76}nav button{padding:7px}}
+@media(max-width:700px){nav{scale:.61}}
+
+#airBar{position:fixed;top:calc(3vh + 69px);left:50%;transform:translateX(-50%);display:flex;gap:3px;background:#fffbeded;padding:6px;border-radius:18px;box-shadow:0 4px 16px #08292042}
+#airBar[hidden],.clean #airBar{display:none}#airBar button{display:flex;align-items:center;gap:5px;font-size:13px;padding:7px 10px}
+@media(max-width:700px){#airBar{top:120px}#airBar button{padding:5px}}
+/* Smoked jade, rice paper and muted brass. */
+:root{--milk:#fff9e8;--gold:#ffdd98;--fine:1px solid #efe0ab54;--ink:linear-gradient(142deg,#26372ede,#131e1ce3);--raise:inset 0 1px #fff1be1c,0 5px 18px #09171044;--pad:clamp(15px,2.1vw,45px);--base:clamp(18px,3.3vh,48px);--icon:clamp(55px,4.98vw,86px);--season:clamp(110px,8.75vw,150px)}
+body{font-family:"Microsoft YaHei UI","Microsoft YaHei",sans-serif;color:var(--milk)}
+body:before{content:"";position:fixed;inset:0;background:linear-gradient(180deg,#08130f57,transparent 15%,transparent 70%,#040f0d65);pointer-events:none}
+body.clean:before,.clean #watch,.clean #seasons,.clean #tabs{display:none}
+body :is(nav,footer,#tabs,#watch,#seasons,#airBar,#styleBox,#choice,#size,#views,#skyPanel,dialog,#hint,#toast){
+ background:var(--ink);border:var(--fine);border-radius:19px;box-shadow:var(--raise);backdrop-filter:blur(19px) saturate(124%);color:var(--milk)}
+aside{background:none;box-shadow:none;gap:13px;padding:0;left:var(--pad);top:var(--base);text-shadow:0 1px 5px #091610c9,0 2px 19px #08170b}
+aside strong,dialog strong{font-family:STKaiti,KaiTi,"Songti SC",serif;font-size:clamp(25px,2vw,39px);font-weight:600;letter-spacing:.17em}
+aside b{font:18px/1.13 KaiTi,serif;background:#a03c28e6;border:1px solid #ffd69fcd;outline:1px solid #c34c2d;box-shadow:0 2px 7px #27231764;padding:4px;border-radius:5px;color:#fff0cd}
+aside small{color:#fff2cd;margin-top:5px;letter-spacing:.18em;font-size:12px}
+nav{top:var(--base);right:var(--pad);padding:5px 9px;gap:3px}
+nav button,#camera,#tools button,#tabs button,#kinds button,dialog button{border-radius:12px;color:var(--milk);background:transparent}
+nav button{padding:9px;font-size:14px}nav svg,#tools svg,#airBar svg{width:20px;height:20px;stroke-width:1.65}
+#home{margin-left:9px;position:relative}#home:before{content:"";background:#fce8b858;position:absolute;height:19px;top:10px;left:-6px;width:1px}
+button{transition:box-shadow .16s,background .16s,color .16s,filter .16s;outline-offset:1px}
+button:hover,#camera:hover,#tabs button:hover,#tools button:hover,#kinds button:hover,dialog button:hover{transform:none;background:#fff6db19;color:#ffebb9}
+button.on,#camera.on,#tabs button.on,#tools button.on,#kinds button.active,#views .active,dialog button.on,footer>button.on{
+ background:linear-gradient(150deg,#d7b56754,#af844f29);box-shadow:inset 0 0 0 1px #f6d88eba,inset 0 1px 8px #ffd98329;color:var(--gold)}
+button:focus-visible{outline:2px solid var(--gold)}
+#bar{width:max-content;max-width:99vw;bottom:var(--base);gap:3px;padding:8px 11px;flex-wrap:nowrap}
+#bar>button{width:var(--icon);font-size:13px;letter-spacing:.08em;padding:4px 2px 6px;border-radius:13px;line-height:1.6}
+#bar>button img{height:calc(var(--icon)*.72);width:100%;margin:0 auto 2px;filter:drop-shadow(0 2px 3px #0c150de0) brightness(1.23) saturate(1.15);transition:transform .23s}
+#bar>button:hover img,#bar>button.on img{transform:translateY(-4px) scale(1.09)}
+#bar>i{height:53px;margin:0 8px;background:#f6e7c346;width:1px}
+#tools{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+#tools button{display:grid;place-items:center;width:34px;height:34px;padding:3px}
+#tabs{position:absolute;bottom:calc(100% + 11px);left:50%;transform:translateX(-50%);display:flex;gap:2px;align-items:center;width:max-content;padding:4px;border-radius:17px}
+#tabs button{width:auto;display:flex;align-items:center;justify-content:center;gap:7px;padding:9px 16px;font-size:14px;letter-spacing:.12em}
+#tabs button svg{width:19px;height:19px}
+#hint{display:none;bottom:calc(var(--base) + var(--icon)*.72 + 131px);font-size:12px;padding:7px 14px}
+body.guiding:not(.clean) #hint{display:flex}
+body #toast{padding:9px 18px;z-index:9;top:26%}
+#watch,#seasons{position:fixed;bottom:var(--base)}
+#watch{left:var(--pad);width:clamp(172px,13.7vw,232px);padding:11px 14px 8px;z-index:2}
+#watch>div{display:flex;align-items:center;gap:9px}
+#dayToggle{display:grid;place-items:center;border:var(--fine);width:27px;height:27px;border-radius:50%;padding:0 0 0 1px;font:12px Georgia;color:var(--gold);background:#ffffff0a}
+#readTime{padding:0;font:clamp(23px,1.84vw,32px) Georgia,serif;font-variant-numeric:tabular-nums}
+#periodLabel{font:14px KaiTi,serif;color:#f9e9c4;margin-left:auto;letter-spacing:2px}
+#watch svg{margin-top:6px;width:100%;height:auto;display:block;stroke-width:1.16}
+#sunTick{color:#ffdb80;filter:drop-shadow(0 0 5px #ffc03bce)}
+#scrub{position:absolute;left:8%;width:84%;height:44%;bottom:3%;margin:0;opacity:0;cursor:ew-resize;touch-action:none}
+#seasons{right:var(--pad);border-radius:50%;padding:6px}
+#dial{position:relative;width:var(--season);aspect-ratio:1;touch-action:none;border-radius:50%;box-shadow:0 0 0 1px #ffdf9177,inset 0 0 18px #09150ec9;background:conic-gradient(from -45deg,#fac4b558,#a1c59d55,#ffe19764,#d6845c61,#97b9db5c,#fac4b558)}
+#dial:before,#dial:after{content:"";position:absolute;inset:4%;pointer-events:none;border-radius:50%;background:repeating-conic-gradient(#f7e5bca1 0deg 1deg,transparent 1deg 10deg);mask:radial-gradient(closest-side,transparent 92%,black 93%)}
+#dial:after{inset:25%;background:#152520d4;box-shadow:inset 0 0 11px #051b1891,0 0 0 1px #f9dd8c45;mask:none}
+#dial button{position:absolute;padding:0;border-radius:50%;display:grid;place-items:center;height:25%;width:25%;background:none}
+#dial button:hover{filter:brightness(1.28);background:#ffffff0f}
+#dial button svg{width:59%;height:59%;stroke-width:1.8}
+[data-season="0"]{left:37.5%;top:1%;color:#ffc9cb}
+[data-season="1"]{right:1%;top:37.5%;color:#fff3b4}
+[data-season="2"]{left:37.5%;bottom:1%;color:#ffb17b}
+[data-season="3"]{left:1%;top:37.5%;color:#c6e7ff}
+#yearPointer{position:absolute;inset:0;transform:rotate(var(--angle));pointer-events:none;transition:transform .37s}
+#yearPointer:before{content:"";position:absolute;left:calc(50% - 4px);top:-4px;border-radius:50%;width:8px;height:8px;background:#fff0b1;box-shadow:0 0 9px 3px #ffbf4799}
+#dial #cycleToggle{inset:25%;height:50%;width:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:1}
+#seasonName{font:calc(var(--season)*.217) KaiTi,serif;color:var(--gold)}
+#seasonState{font-size:11px;letter-spacing:2px;padding-left:2px}
+body #airBar{top:calc(var(--base) + 59px);gap:4px;padding:6px}
+#airBar button{padding:9px 14px}
+#skyPanel,#views{top:calc(var(--base) + 66px);right:var(--pad);z-index:6}
+#skyPanel p,#styleBox span{color:#e6d6b8}
+#skyPanel #hours,#size input,#styleBox input{accent-color:#e5bc72}
+body #styleBox{bottom:calc(var(--base) + 151px);left:var(--pad)}
+#swatches .active{outline-color:#f1da8f}
+#size,#choice{top:calc(var(--base) + 75px);left:var(--pad)}
+dialog{font-size:14px}dialog p{color:#e4e1d2}dialog button{border:var(--fine)}
+@media(max-width:1290px){:root{--icon:4.97vw;--pad:1.55vw}#bar>button{font-size:12px}#bar{gap:1px;padding:7px}#tools button{width:30px;height:30px}#watch{width:158px}#periodLabel{font-size:12px;letter-spacing:0}#watch>div{gap:6px}}
+@media(max-width:1080px){#watch,#seasons{scale:.83}#watch{transform-origin:bottom left}#seasons{transform-origin:bottom right}#bar>button{font-size:11px}#tools button{width:27px}#tabs button{padding:7px 10px}#bar>i{margin:0 4px}}
+@media(max-width:900px){#watch,#seasons{bottom:calc(var(--base) + 88px);scale:.7}#bar>button{width:6.6vw}#hint{display:none!important}#bar>button img{height:4.8vw}#bar{gap:2px}#tabs button{font-size:12px}}
+@media(max-width:700px){nav{top:65px}body #airBar{top:112px;scale:.8;transform-origin:left center}#views,#skyPanel{top:111px}#tabs button{padding:6px 9px}#tabs{bottom:calc(100% + 6px)}#watch,#seasons{bottom:146px;scale:.65}#bar>button{width:12vw}#bar{width:97vw;flex-wrap:wrap}#bar>button img{height:7vw}#bar #tools{display:flex}#bar i{display:none}#styleBox{z-index:5}#choice,#size{top:132px}}
+
+
+body #seasons{border-radius:50%;padding:7px;background:linear-gradient(125deg,#28372dcc,#151e1be3)}
+body #watch,body #bar,body #tabs,body nav{background:linear-gradient(125deg,#27372cc4,#111c19d4)}
+#sound:not(.on){position:relative}
+#sound:not(.on):after{content:"";display:block;position:absolute;left:18%;width:64%;top:50%;height:1.5px;background:var(--milk);transform:rotate(-48deg);box-shadow:0 1px 0 #112520}
+#dial [aria-pressed="true"] svg{filter:drop-shadow(0 0 4px currentColor)}
+#tabs{backdrop-filter:blur(13px)}
+#bar>button:not(.on):not(:hover) img{filter:drop-shadow(0 3px 3px #0009) brightness(1.29) saturate(1.12)}
+@media(min-width:1100px){#airBar{top:calc(var(--base) + 64px)}}
+@media(max-width:740px){body #airBar{top:115px}#airBar button{padding:5px 7px}}
+#arc i{width:auto;height:auto;margin:0}
+#musicPanel{position:fixed;z-index:30;right:var(--pad);top:calc(var(--base) + 60px);width:244px;max-width:90vw;background:var(--ink);border:var(--fine);border-radius:18px;box-shadow:var(--raise);backdrop-filter:blur(18px);padding:14px 16px;color:var(--milk)}
+#musicPanel[hidden],.clean #musicPanel{display:none}
+#musicPanel>div,#musicPanel label{display:flex;align-items:center;gap:12px}
+#musicPanel button{background:none;color:inherit;padding:0;display:grid;place-items:center}
+#musicPanel #musicPlay{border:1px solid #f1d59577;color:var(--gold);width:36px;height:36px;border-radius:50%;background:#f1ce7524}
+#musicPlay svg{width:16px;height:16px;fill:currentColor;stroke:none}
+#musicPanel #closeMusic{margin-left:auto;width:24px;height:28px;font-size:20px;opacity:.8}
+#musicPanel strong{font:600 19px KaiTi,STKaiti,serif;letter-spacing:3px}
+#musicPanel label{font-size:12px;margin-top:12px;gap:9px}
+#musicVolume{width:0;flex:1;min-width:0;accent-color:var(--gold);cursor:pointer}
+#musicAmount{width:32px;text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:700px){#musicPanel{top:111px}}
+#boot{position:fixed;inset:0;z-index:9999;background:radial-gradient(ellipse at 50% 38%,#fff9e5,#e7eedb 46%,#a2bfad);display:grid;place-content:center;text-align:center;color:#214d43;transition:opacity .42s}
+#boot.out{opacity:0;pointer-events:none}
+#boot svg{width:218px;height:auto;margin:auto;fill:initial;stroke:none;display:block}
+#bootName{font:bold 46px KaiTi,STKaiti,serif;letter-spacing:9px;margin:7px -9px 30px 0}
+#bootTrack{width:248px;height:4px;background:#29594722;overflow:hidden;border-radius:8px}
+#bootFill{height:100%;background:linear-gradient(90deg,#33796d,#b59651);transform-origin:left;transform:scaleX(0);transition:transform .32s}
+#bootText{font:15px KaiTi,serif;letter-spacing:2px;margin-top:14px}
+#swimmer{animation:swimBy 2.7s ease-in-out infinite alternate}
+@keyframes swimBy{from{transform:translate(-24px,1px)}50%{transform:translateY(-3px)}to{transform:translate(24px,1px)}}
+#pocket,#tune,#restoreUI,#phoneHelp{display:none}
+html,body{overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
+#bootText{max-width:252px;line-height:1.6}
+#retry{margin:auto;background:#294c40;color:#ffefc7}
+@media(pointer:coarse),(max-width:960px){
+ body{--l:max(8px,env(safe-area-inset-left));--r:max(8px,env(safe-area-inset-right));--t:max(8px,env(safe-area-inset-top));--b:max(8px,env(safe-area-inset-bottom));--sw:calc(100vw - var(--l) - var(--r));--ink:#14251ff2}
+ body :is(button,a){touch-action:manipulation}
+ body :is(aside,nav,#watch,#seasons,#styleBox,#choice,#size,#airBar,#views,#bar,#tabs,#hint,#toast){scale:none;backdrop-filter:none}
+ body aside{top:var(--t);left:var(--l);gap:7px;height:42px}
+ body aside strong{font-size:18px;letter-spacing:.09em}
+ body aside b{font-size:12px;padding:3px}
+ body aside small{font-size:10px;letter-spacing:.02em;margin-top:2px}
+ #pocket,#restoreUI,#tune,#bar #tools{position:fixed;z-index:10;border:1px solid #fce0a94a;box-shadow:0 3px 13px #10241f42;background:#162a23e8;color:#fff0d1;border-radius:15px}
+ #pocket{display:flex;right:var(--r);top:var(--t);align-items:center}
+ #pocket button,#restoreUI{font-size:14px;height:40px;min-width:42px;padding:0 9px}
+ #pocket button+button{border-left:1px solid #ffe4a633}
+ #seasonKey{color:#ffda90}
+ #phoneHelp{display:block;color:#ffdc91}
+ body.clean #pocket,body.clean #nav,body.clean #seasons,body.clean #tune,body.clean #watch,#watch{display:none!important}
+ .clean #restoreUI{display:block;right:var(--r);top:var(--t)}
+ body #nav,body #seasons{display:none}
+ body.menu #nav,body.yearOpen #seasons{display:flex}
+ body #nav,body #seasons,body #skyPanel,body #views,body #musicPanel{top:calc(var(--t) + 48px);bottom:auto;right:var(--r);z-index:19;max-width:var(--sw);max-height:calc(100dvh - var(--t) - var(--b) - 52px);overflow:auto;background:#162a23f7}
+ body #seasons{--season:168px;overflow:visible}
+ body #nav{flex-wrap:wrap;justify-content:center;width:282px;padding:7px}
+ #nav button,body #views button{min-width:44px;height:42px;font-size:14px;padding:7px}
+ #nav #camera,#nav #weather,#nav #wind{width:31%;font-size:13px}
+ body #bar{z-index:5;left:var(--l);transform:none;width:var(--sw);max-width:none;bottom:var(--b);padding:4px;border-radius:17px;flex-wrap:nowrap;gap:0;overflow:visible;backdrop-filter:none;background:#12261feb}
+ body #bar>i{display:none}
+ #tray{display:flex;width:100%;overflow-x:auto;touch-action:pan-x;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#efce8466 transparent;gap:2px}
+ #tray button{flex:0 0 62px;width:62px;font-size:12px;line-height:17px;border-radius:12px;padding:1px;touch-action:pan-x}
+ #tray img{width:56px;height:36px;margin:auto;filter:drop-shadow(0 2px 3px #0006) brightness(1.25)}
+ #tray button.on{background:#d6ac5044;box-shadow:inset 0 0 0 1px #f9d592;color:#ffe0a4}
+ body #tabs{width:min(100%,414px);bottom:calc(100% + 5px);padding:3px;gap:0;margin:0;backdrop-filter:none;background:#162a23ed}
+ #bar #tabs button{width:20%;padding:0;min-height:37px;gap:4px;font-size:13px;letter-spacing:0}
+ #bar #tabs svg{width:16px;height:16px}
+ #bar #tools{bottom:calc(var(--b) + 125px);right:var(--r);display:grid;grid-template-columns:repeat(6,1fr);gap:0;padding:1px}
+ #bar #tools button{width:40px;height:40px}
+ #bar #tools #move{color:#ffe0a0}
+ body #airBar{top:calc(var(--t) + 48px);width:min(var(--sw),400px);padding:3px;gap:0;z-index:6}
+ body #airBar button{flex:1;padding:0;height:38px;justify-content:center;gap:3px;font-size:12px}
+ body #airBar svg{width:16px}
+ body #styleBox,body #size,body #choice{top:calc(var(--t) + 49px);bottom:auto;left:var(--l);z-index:12;padding:10px;max-width:var(--sw);max-height:calc(100dvh - var(--t) - var(--b) - 65px);overflow:auto;background:#162a23f2}
+ body #styleBox{display:none}
+ body.tuning #styleBox:not([hidden]){display:block}
+ body:has(#styleBox:not([hidden])) #tune{display:block;bottom:calc(var(--b) + 125px);left:var(--l);height:42px;font-size:13px}
+ body #choice button{min-height:36px;padding:5px 7px}
+ body #size{display:flex;align-items:center;gap:5px}
+ body #size input{width:120px}
+ body #toast{top:calc(var(--t) + 98px);max-width:var(--sw);white-space:normal;width:max-content;text-align:center;font-size:12px;padding:8px 13px}
+ body.guiding:not(.clean) #hint{display:flex!important;bottom:calc(var(--b) + 176px);font-size:11px;max-width:var(--sw);overflow:hidden;text-overflow:ellipsis;padding:5px 9px;pointer-events:none}
+ #help{padding:15px;max-height:84dvh;overflow:auto;font-size:14px}
+ #help button{min-height:42px}
+ #boot svg{width:min(190px,42dvh)}
+ #bootName{font-size:min(38px,9dvh);margin:2px 0 16px}
+}
+
+@media(pointer:coarse),(max-width:960px){
+ body #nav{width:298px;gap:1px}
+ #nav i{display:none}
+ #nav button{min-width:45px}
+ body #nav #guide{width:45px}
+ #nav button+button{margin:0}
+ body #nav button:before{display:none}
+ #tray button img{pointer-events:none}
+}
+
+html,body{width:100%;height:100%;overflow:hidden}
+canvas[data-game]{max-width:100vw;max-height:100dvh}
+@media(pointer:coarse),(max-width:960px){
+ body #bar{scale:none!important;transform:none!important;backdrop-filter:none!important}
+ body #tools button{color:var(--milk)}
+ body #tune{padding:6px}
+ #skyPanel button{min-height:32px}
+ #nav #full{display:none}
+ #nav #guide{margin-left:2px}
+ #tray{min-width:0}
+}
+#saveAlert{position:fixed;z-index:25;top:52px;left:9px;background:#7f3f28;color:#fff2d3;padding:7px;border-radius:8px;font-size:12px;pointer-events:none}
+#help{width:min(550px,90vw);line-height:1.65}
+#help header{display:flex;align-items:center;justify-content:space-between}
+#help #closeHelp{padding:4px 12px;min-width:40px}
+#help strong{font-size:24px}
+#help button{font-size:14px;margin:3px 4px 3px 0}
+#saveInfo{display:block;color:#f8d098;font-size:13px}
+#help details{margin:10px 0;padding:10px 0;border-block:1px solid #f4dfab38}
+#help summary{cursor:pointer}
+#help .actions{display:flex;flex-wrap:wrap;gap:4px}
+#fold,#orientationKey{display:none}
+@media(pointer:coarse){
+ #pocket #orientationKey{display:flex;align-items:center;gap:5px;color:#f8db9c;font-size:13px}
+ #orientationKey:before{content:'';border:1.6px solid currentColor;border-radius:3px;width:10px;height:15px}
+ body.wide #orientationKey:before{width:15px;height:10px}
+ body:not(.wide) aside strong{font-size:15px}
+ body:not(.wide) #pocket button{padding:0 7px}
+ body:not(.wide) #pocket{max-width:calc(var(--sw) - 119px)}
+ body.narrow aside b,body.narrow #orientationKey:before{display:none}
+ body.narrow #pocket{max-width:none}
+ body.narrow #pocket button{min-width:38px}
+ body.narrow aside strong{font-size:14px}
+ body.narrow aside small{font-size:9px}
+}
+@media(pointer:coarse),(max-width:960px){
+ body{--left:max(8px,env(safe-area-inset-left));--right:max(8px,env(safe-area-inset-right));--top:max(8px,env(safe-area-inset-top));--bottom:max(8px,env(safe-area-inset-bottom));--l:var(--left);--r:var(--right);--t:var(--top);--b:var(--bottom);--sw:calc(var(--vwGame,100vw) - var(--l) - var(--r))}
+ body[data-rotation="1"]{--l:var(--top);--t:var(--right);--r:var(--bottom);--b:var(--left);--rot:90deg;transform:translateX(var(--vhGame)) rotate(90deg)}
+ body[data-rotation="-1"]{--l:var(--bottom);--t:var(--left);--r:var(--top);--b:var(--right);--rot:-90deg;transform:translateY(var(--vwGame)) rotate(-90deg)}
+ body[data-rotation]{position:fixed;top:0;left:0;width:var(--vwGame);height:var(--vhGame);transform-origin:0 0}
+ canvas[data-game]{max-width:100%;max-height:100%}
+ body #skyPanel{scale:none;width:min(356px,var(--sw))}
+ body #help,body #recovery{max-width:calc(var(--sw) - 12px);max-height:calc(var(--vhGame) - var(--t) - var(--b) - 18px);width:min(500px,calc(var(--sw) - 12px));background:#152c25;color:#ffefd0}
+ body[data-rotation]:not([data-rotation="0"]) dialog[open]{position:fixed;inset:50% auto auto 50%;margin:0;transform:translate(-50%,-50%) rotate(var(--rot))}
+ body #airBar button{white-space:nowrap}
+ body #nav #full:not([hidden]){display:grid;place-items:center}
+ body #nav #guide{margin:0}
+ #tray{justify-content:safe center}
+ body #boot svg{width:min(196px,calc(var(--vhGame,100vh)*.42))}
+ body #bootName{font-size:min(38px,calc(var(--vhGame,100vh)*.1))}
+ body #nav,body #skyPanel,body #musicPanel,body #views,body #styleBox,body #choice,body #size{max-height:calc(var(--vhGame) - var(--t) - var(--b) - 56px)}
+ body.wide #fold{display:grid;place-items:center;position:absolute;bottom:calc(100% + 5px);right:3px;width:40px;height:40px;border-radius:14px;color:#ffdc96;background:#14281ff2;border:1px solid #fcdd9855;padding:0}
+ body.wide #fold svg{width:18px;transition:transform .2s}
+ body.folded.wide #fold svg{transform:rotate(180deg)}
+ body.folded.wide #tray{display:none}
+ body.folded.wide #bar{padding:0;height:0;box-shadow:none;border:none}
+ body.wide #tabs{width:min(100% - 90px,414px)}
+ body.wide #bar{left:calc(var(--l) + max(0px,(var(--sw) - 836px)/2));width:min(calc(var(--sw) - 96px),740px)}
+ body.wide #bar #tools{grid-template-columns:repeat(2,1fr);bottom:var(--b)}
+ body.wide #tools button{width:41px;height:42px}
+ body.wide:has(#styleBox:not([hidden])) #tune{bottom:calc(var(--b) + 66px)}
+ body.wide.folded:has(#styleBox:not([hidden])) #tune{bottom:var(--b)}
+ body.wide.guiding:not(.clean) #hint{display:none!important}
+ body.wide #tray img{height:30px}
+ body.wide #tray button{flex-basis:59px}
+ body.wide #bar #tabs button{min-height:34px}
+ body.wide #skyPanel{padding:9px}
+ body.wide #skyPanel #arc{height:66px}
+ body.wide #skyPanel p{display:none}
+ body:not(.wide) #skyPanel #arc{height:96px}
+ body.narrow #bar #tabs svg{display:none}
+ body.narrow #bar #tools button{width:36px}
+ body.narrow #pocket button{padding:0 6px}
+ body.narrow #tune{font-size:12px}
+ body #views{display:flex;flex-wrap:wrap}
+ body #musicPanel{width:min(280px,var(--sw))}
+ body.wide #bar #tabs button{white-space:nowrap}
+ body #bar #tabs button{touch-action:manipulation}
+ body #tray,body #tray button{touch-action:pan-x}
+}
+
+body:not([data-rotation="0"]) #tray,body:not([data-rotation="0"]) #tray button{touch-action:none}
+body.wide.smallStage #bar #tabs svg{display:none}
+body.wide.smallStage #tabs{width:calc(100% - 92px)}
+body.narrow #airBar svg{display:none}
+body.narrow #pocket button{font-size:12px}
+body.narrow aside small{letter-spacing:0}
+body #recovery button{color:#fff2b4}
+body #bar #tray button{scroll-snap-align:start}
+@media(pointer:coarse){
+ #nav #camera,#nav #weather,#nav #wind{min-width:56px}
+ body #bar #tray button{transition:background .15s}
+}
+</style>
+<div id="saveAlert" role="status" hidden>本机存档不可用，请在手记中导出</div><div id="pocket"><button id="orientationKey">横屏</button><button id="clockKey" aria-label="时辰和天气">09:30</button><button id="seasonKey" aria-label="四季">春</button><button id="menuKey" aria-label="菜单">☰</button></div>
+<button id="tune">样式</button><button id="restoreUI">显示界面</button>
+<dialog id="recovery">图形连接已中断，重新载入可恢复本机存档。<button id="reloadGame">重新载入</button></dialog>
+<div id="boot"><svg viewBox="0 0 220 168" aria-hidden="true">
+<circle cx="110" cy="86" r="78" fill="#f6ecd0" stroke="#c4a66b"/>
+<circle cx="143" cy="49" r="17" fill="#db704f"/>
+<path fill="#acc7b0" d="M32 92Q60 68 77 40Q83 31 95 48L125 86Q148 69 163 58L188 92Z"/>
+<path fill="#62958a" d="M13 111Q39 108 61 74Q68 61 80 78L118 109Q143 102 162 78Q170 65 181 88L205 111Z"/>
+<path fill="#345e51" d="M7 117Q48 96 85 101H158L212 117Z"/>
+<path fill="#fff6da" d="M85 77H142V107H85Z"/>
+<path fill="#213f3a" d="M67 65Q90 78 113 46Q139 78 160 65Q156 76 143 81H84Q70 76 67 65M82 80H88V107H82ZM139 80H145V107H139ZM106 88H121V107H106Z"/>
+<path stroke="#a25331" stroke-width="4" d="M77 78V88M151 78V88"/>
+<path stroke="#44897c" stroke-width="2" stroke-linecap="round" d="M35 123H97M120 123H183M60 144H160M93 151H125"/>
+<g id="swimmer"><path fill="#fffdf0" stroke="#82643a" stroke-width="1.5" d="M86 125Q92 130 111 125A10 10 0 1 1 128 126Q128 139 108 139Q88 139 86 125Z"/>
+<path fill="#ee9733" d="M128 118L141 122L128 125Z"/><circle cx="122" cy="117" r="2" fill="#29251e"/>
+<path fill="#e9d8ac" d="M97 130Q114 123 115 132Q108 138 97 130"/></g></svg>
+<div id="bootName">溪山小筑</div><div id="bootTrack"><div id="bootFill"></div></div><div id="bootText" role="status">山谷初醒</div><button id="retry" hidden onclick="location.reload()">重新载入</button></div>
+
+<section id="airBar" hidden></section><section id="watch" aria-label="日照和时间">
+<div><button id="dayToggle" aria-label="日夜轮转"></button><button id="readTime" title="展开日照与天气设置">09:30</button><span id="periodLabel"></span></div>
+<svg viewBox="0 0 160 42" aria-hidden="true"><path d="M3 31H157" stroke-opacity=".24"/><path d="M3 39 C40 38 45 6 80 6 S120 38 157 39" stroke-opacity=".5" stroke-dasharray="2 4"/>
+<path d="M28 31 Q80 -17 132 31" stroke="#eac684"/>
+<g id="sunTick"><circle r="6" fill="#ffdb8c" stroke="none"/><path d="M0 -9v-3M9 0h3M0 9v3M-9 0h-3M6 -6l2 -2M6 6l2 2M-6 6l-2 2M-6 -6l-2 -2"/></g></svg>
+<input id="scrub" type="range" aria-label="调节时刻" min="0" max="1439"></section>
+<section id="seasons" aria-label="四季">
+<div id="dial" aria-label="拖动或点击选择季节">
+<div id="yearPointer"></div>
+<button data-season="0" aria-label="春" title="春"><svg viewBox="0 0 24 24"><path d="M12 7C5-2 2 8 7 10C-2 11 3 20 9 16C5 25 19 25 15 16C22 20 26 10 17 10C23 6 16-2 12 7Z"/><circle cx="12" cy="12" r="2"/></svg></button>
+<button data-season="1" aria-label="夏" title="夏"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg></button>
+<button data-season="2" aria-label="秋" title="秋"><svg viewBox="0 0 24 24"><path d="M4 20Q6 14 16 8M6 17Q2 8 12 6L21 3Q21 23 6 17Z"/></svg></button>
+<button data-season="3" aria-label="冬" title="冬"><svg viewBox="0 0 24 24"><path d="M12 1v22M3 6l18 12M3 18L21 6M9 3l3 3 3-3M9 21l3-3 3 3M3 10l4-1-1-4m12 14-1-4 4-1M3 14l4 1-1 4M18 5l-1 4 4 1"/></svg></button>
+<button id="cycleToggle" title="开启或暂停四季轮转"><span id="seasonName">春</span><span id="seasonState">轮转</span></button>
+</div></section>
+
+<aside><b>云<br>溪</b><div><strong>溪山小筑</strong><small id="count"></small></div></aside>
+<section id="styleBox" hidden>
+<header><strong id="styleTitle"></strong><span id="sizeRead"></span></header>
+<label>大小<input type="range" id="objSize" min=".45" max="2.15" step=".05"></label>
+<div id="treeOptions"><div id="kinds"></div><div id="swatches"></div>
+<label>疏密<input id="fullness" type="range" min=".4" max="1.6" step=".2"></label></div>
+</section>
+<section id="views" hidden>
+<button>近地</button><button>斜俯</button><button>顶视</button><button>自由环绕</button>
+</section>
+
+<audio id="score" src="./evening-290179340948.mp3" preload="none" loop></audio>
+<section hidden id="musicPanel" aria-label="背景音乐">
+<div><button id="musicPlay" aria-label="播放配乐"><svg viewBox="0 0 24 24"><path id="playMark"/></svg></button><strong>溪山听晚</strong><button id="closeMusic" aria-label="关闭配乐面板">×</button></div>
+<label>配乐音量<input id="musicVolume" type="range" min="0" max="100" step="1" value="22" aria-label="配乐音量"><output id="musicAmount" for="musicVolume">22%</output></label>
+</section>
+<nav id="nav"></nav><section id="skyPanel" hidden>
+<div class="skyRow"><strong>天象</strong><output id="clock"></output><button id="playDay">日夜轮转</button><button id="closeSky" aria-label="关闭">×</button></div>
+<div id="arc"><div id="orb" title="左右拖动调节时刻"></div><div id="cloud" title="按住降雨，左右摇动打雷"></div><i></i></div>
+<input type="range" min="0" max="1439" value="570" aria-label="时间" id="hours">
+<div class="skyRow" id="periods"><button>早上</button><button>中午</button><button>下午</button><button>日落</button><button>夜晚</button></div>
+<div class="skyRow" id="skies"><button>晴日</button><button>细雨</button><button>飘雪</button><button>薄雾</button><button>雷雨</button><button>多云</button></div>
+<p>拖日月调时 · 长按云降雨 · 摇云打雷</p></section>
+<section id="months" hidden><button>自动轮转</button><button>春</button><button>夏</button><button>秋</button><button>冬</button></section><section id="size" hidden><span>半径　<span id="width">1.8</span></span><input id="radius" type="range" min=".8" max="4" step=".1" value="1.8"></section><section id="choice" hidden><span id="label"></span><button id="tidy" hidden>整理田地</button><button id="interact"></button><button id="spin">转向</button><button id="delete">移除</button><button id="close">×</button></section><footer id="bar"><div style="display:contents"><button id="fold" aria-expanded="true" aria-label="收起物件栏"><svg viewBox="0 0 24 24"><path d="M4 8l8 8 8-8"/></svg></button></div><div id="tabs"></div></footer><div id="hint"></div><div id="toast"></div>
+<dialog id="help">
+<header><strong>营造手记</strong><button id="closeHelp" aria-label="回到溪谷" onclick="this.closest('dialog').close()">×</button></header>
+<p id="phoneHelp">右上角可切换横竖屏。单指平移，双指缩放，轻点放置。挖湖、种花可拖动。横滑物件栏查看更多，点四向箭头退出工具。横屏可点下箭头收起物件栏。</p>
+<div class="actions"><button id="exportSave">导出存档</button><button id="importSave">导入存档</button><button id="legacy">读取旧版存档</button></div>
+<input hidden id="saveFile" type="file" accept=".json,application/json">
+<output id="saveInfo" role="status"></output><button id="acceptSave" class="on" hidden>确认载入</button>
+<details><summary>游玩指南</summary>
+<p>进度自动保存在当前浏览器，换设备前请导出存档。点时钟调节昼夜和天气，点季节切换或轮转四季。缩到最远可以拨云、吹风、聚云和布雾，按住云朵降雨，拖动两团云碰撞打雷。<br>
+在营造中先点起点，再点转角或终点修建围墙。山水里挖湖，草木里种荷花。选草木后可调样式。农事先开垦，再选种子点空田播种，20 秒后收获。选取田块可整理相邻田地。<br>
+生灵中的锦鲤成对放养。打开喇叭，退出工具后点动物听叫声。音符单独控制《溪山听晚》。<br>
+电脑操作 · 右键取消或拖动平移，滚轮缩放，V 切视角，R 旋转，Esc 退出。Ctrl+Z 撤销，Ctrl+Y 重做。自由环绕时空手拖动可调角度。</p></details>
+<div class="actions"><button id="reset">恢复初景</button><button id="demo">布置示例</button><button id="blank">清空布置</button></div>
+<small>替换布置后，本次游戏内可撤销。</small>
+</dialog>
+
+<script>window.addEventListener('error',function(e){if(e.target&&e.target.tagName==='SCRIPT'&&document.getElementById('boot')){document.getElementById('bootText').textContent='游戏文件未能加载，请检查网络后重试';document.getElementById('retry').hidden=false}},true)</script><script src="./valley-8bc01450e35e.js"></script></html>
+
+
+
