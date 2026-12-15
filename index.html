@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#213e33"><meta name="description" content="沿溪造屋，栽花种田，在四季流转中营建自己的山谷。"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23204438'/%3E%3Ccircle cx='44' cy='15' r='8' fill='%23ee9560'/%3E%3Cpath d='M6 26Q21 32 32 12Q46 32 58 26L49 34H15ZM18 35h6v12h-6zm22 0h6v12h-6zM8 51Q18 46 32 51T56 51' fill='%23fff0c2' stroke='%23fff0c2' stroke-width='2'/%3E%3C/svg%3E"><title>溪山小筑 · 云溪谷 · V1.0</title><style>
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#213e33"><meta name="description" content="沿溪造屋，栽花种田，在四季流转中营建自己的山谷。"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23204438'/%3E%3Ccircle cx='44' cy='15' r='8' fill='%23ee9560'/%3E%3Cpath d='M6 26Q21 32 32 12Q46 32 58 26L49 34H15ZM18 35h6v12h-6zm22 0h6v12h-6zM8 51Q18 46 32 51T56 51' fill='%23fff0c2' stroke='%23fff0c2' stroke-width='2'/%3E%3C/svg%3E"><title>溪山小筑 · 云溪谷 · V1.22</title><style>
 *{box-sizing:border-box;user-select:none}body{margin:0;overflow:hidden;color:#37493e;font:15px "Microsoft YaHei",sans-serif;background:#adcfa8}canvas{display:block;touch-action:none}aside,nav,footer,#hint,#toast{position:fixed;display:flex;align-items:center;gap:8px}aside,nav,footer,.pill{background:#fffae9f5;box-shadow:0 5px 18px #22382b35,inset 0 0 0 1px #fff9df;border-radius:20px}aside{left:2vw;top:3vh;padding:11px 18px;gap:13px}b{background:#b44930;color:ivory;border-radius:7px;padding:5px;font: bold 17px serif;line-height:1}strong{font: bold 26px KaiTi,serif;letter-spacing:4px}small{display:block;color:#747c66;font-size:11px;letter-spacing:2px}nav{right:2vw;top:3vh;padding:7px;gap:4px}button{color:inherit;border:0;background:none;font:inherit;cursor:pointer;border-radius:14px;padding:9px;transition:.16s}button:hover{background:#e6e6cc;transform:translateY(-2px)}button.on{background:#345e50;color:#fff8dc}svg{width:22px;height:22px;vertical-align:middle;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65}footer,#hint,#toast{left:50%;transform:translateX(-50%);white-space:nowrap}footer{bottom:3vh;padding:10px;gap:5px}footer button{padding:4px 5px 7px;width:min(7.4vw,85px);font-size:14px}img{display:block;width:100%;height:min(5vw,60px);object-fit:contain;filter:drop-shadow(0 3px 2px #43382327)}footer button.on{background:#e5ebd3;color:#234e40;box-shadow:inset 0 0 0 2px #507961}#hint,#toast{color:white;background:#203c32c9;border-radius:30px;font-size:13px;padding:8px 17px;bottom:calc(3vh + min(5vw,60px) + 65px);pointer-events:none}#toast{bottom:auto;top:16%;display:none}i{height:42px;width:1px;background:#c6c9ae;margin:0 3px}#tools{display:grid;grid-template-columns:auto auto;gap:1px}#tools button{width:39px;padding:7px}#tools .on{background:#345e50;color:ivory}dialog{border:0;border-radius:23px;color:inherit;background:#fff9e9;max-width:90%;padding:25px;line-height:2}dialog::backdrop{background:#152c2877}dialog button{background:#e3e8d1;margin:4px}body.clean footer,body.clean aside,body.clean #hint,body.clean nav button:not(#hide){display:none}
 @media(max-width:850px),(max-height:570px){aside,nav{scale:.73;transform-origin:top left}nav{transform-origin:top right}footer{gap:1px;padding:5px}footer button{font-size:11px;padding:2px;width:7.7vw}#tools button{width:28px;padding:3px}#hint{bottom:calc(3vh + 5vw + 41px);font-size:11px;padding:5px 10px}}
 @media(orientation:portrait){footer{flex-wrap:wrap;justify-content:center;width:96vw}footer button{width:15vw}img{height:10vw}#hint{bottom:calc(3vh + 20vw + 85px)}nav{top:calc(3vh + 59px)}footer i{display:none}}
@@ -328,6 +328,293 @@ body #bar #tray button{scroll-snap-align:start}
  #nav #camera,#nav #weather,#nav #wind{min-width:56px}
  body #bar #tray button{transition:background .15s}
 }
+
+#modes,#purse,#ledgerKey,#deedKey,#coach,#saved,#book header,.row,.actionsLine{display:flex;align-items:center}
+#modes{gap:12px;text-align:left;text-shadow:inherit;padding:0}
+#modes small{color:var(--gold)}
+#purse,#coach,#saved,.pin,.trade{box-shadow:var(--raise);background:var(--ink);border:var(--fine);border-radius:16px}
+#purse{gap:1px;padding:3px;margin-left:7px}
+#purse button{font-size:14px;gap:5px;padding:8px 12px}
+#purse #ledgerKey{color:var(--gold);font-weight:600}
+#balance{font:600 19px Georgia;letter-spacing:.03em}
+#deedKey{border-left:var(--fine)}
+#deedKey svg{width:17px;height:17px}
+.coin{display:inline-grid;place-items:center;vertical-align:middle;width:20px;height:20px;background:linear-gradient(145deg,#fff2b2,#edb94e 48%,#9c591b);border-radius:100%;border:1px solid #ffda86;box-shadow:0 2px 3px #36170266,inset 0 0 0 2px #b5682344}
+.coin:before{content:'';width:5px;height:5px;background:#5e421c;box-shadow:0 1px #ffedbb}
+body:not(.farm) #purse,.farm #freeCount,.clean #markers,.clean #coach,.clean #saved,.clean .trade{display:none}
+#freeCount{font-size:12px;color:#ffe7bb}
+.price{display:block;color:#ffdd98;font-size:12px;letter-spacing:0;line-height:16px;white-space:nowrap}
+#markers{position:fixed;inset:0;pointer-events:none;z-index:1}
+.pin,.trade{position:absolute;display:flex;align-items:center;justify-content:center;gap:5px;padding:4px 8px;font-size:12px;color:var(--gold);white-space:nowrap;background:#152d24ed;transform:translate(-50%,-100%);pointer-events:auto}
+.pin:after{content:'';position:absolute;bottom:-5px;left:calc(50% - 5px);border-top:6px solid #172e24;border-inline:5px solid transparent}
+.pin img,.trade img,.goodsIcon{width:27px;height:25px;filter:brightness(1.32);object-fit:contain}
+.pin svg,.trade svg,.goodsIcon svg{width:22px;height:22px}
+.pin{transition:background .15s}
+.pin:hover{transform:translate(-50%,-100%);background:#365744}
+.pin.ready{border-color:#ffe69d9e}
+.pin.ready :is(img,svg){animation:bob 2.7s ease-in-out infinite}
+@keyframes bob{50%{translate:0 -3px}}
+.trade{position:fixed;z-index:28;pointer-events:none;color:#ffe196;box-shadow:0 2px 10px #0c181c66;font-weight:bold;font-size:15px;border-color:#fbda8c;gap:7px;padding:6px 10px}
+.trade.out{color:#ffeacb}
+#coach,#saved{position:fixed;left:50%;transform:translateX(-50%);top:calc(var(--base) + 63px);z-index:4;white-space:nowrap;background:#152d25ed}
+#saved{top:calc(var(--base) + 62px);left:var(--pad);transform:none}
+#coach button,#saved button{padding:9px 13px;font-size:13px}
+#nextStep,#backupKey{color:var(--gold)}
+#skip{opacity:.78}
+body #book{width:min(468px,calc(var(--vwGame) - 24px));max-width:calc(var(--vwGame) - 24px);max-height:calc(var(--vhGame) - 30px);padding:18px 22px;line-height:1.5;background:radial-gradient(ellipse at top left,#304b3cfa,#11261ffb 81%);border-color:#d8b77777}
+#book strong{font-size:23px;letter-spacing:3px;color:#ffe3ae}
+#book header,.row,.actionsLine{justify-content:space-between;gap:9px}
+#book button{margin:0;min-height:36px}
+#book .closeBook{font:22px/1 sans-serif;padding:4px 10px}
+#pages p,#book small{margin:8px 0;font-size:13px;color:#e3deca;letter-spacing:.02em}
+#pages small{font-size:12px;margin:3px 0;color:#c8ceb8}
+#pages .row{padding:9px 0;border-top:1px solid #fce5b829}
+#pages .row>div{flex:1;min-width:0}
+#receipts .row>img,#receipts .row>svg{width:42px;height:38px;flex:none;object-fit:contain;filter:brightness(1.26)}
+#receipts .row>em{white-space:nowrap}
+#receipts .row small{font-size:12px}
+#pages .row button{white-space:nowrap;padding:7px}
+#pages #atlas{height:min(235px,calc(var(--vhGame)*.38))}
+#pages #atlas text{font-size:14px;fill:#fff5c9}
+@media(pointer:coarse),(max-width:960px){
+ #pages #atlas{height:min(206px,calc(var(--vhGame)*.43))}
+ #pages #atlas text{font-size:14px}
+ body.wide #purse #ledgerKey:after{content:'账房';font-weight:400;font-size:12px}
+ body.wide.smallStage #purse #ledgerKey:after{display:none}
+ body.wide #book #receipts .row{padding:5px 0}
+ body.wide #pages p{margin:5px 0}
+ #pages .actionsLine{font-size:12px;flex-wrap:wrap}
+ #book #pages button{padding:7px}
+ body:not(.wide) #pages select{max-width:100%}
+ body #book{font-size:13px}
+}
+#pages .gold,#pages em{color:#ffdd95;font-style:normal}
+#pages .mainBtn{background:linear-gradient(130deg,#f9db98,#d7ab68);color:#283b2a;font-weight:bold;border-color:#ffdfa3}
+#pages button:disabled{opacity:.58;cursor:default}
+#pages .wideBtn{width:100%;padding:12px;text-align:left;margin:6px 0;display:block}
+#pages .wideBtn em{font:600 20px KaiTi,serif;letter-spacing:2px}
+#pages .actionsLine{margin:10px 0}
+#pages select{border:var(--fine);color:#ffe7b5;background:#213c31;border-radius:10px;padding:8px;min-width:0;max-width:59%}
+#atlas{width:100%;height:164px;display:block;background:linear-gradient(115deg,#52684b66,#85a27612);border-radius:12px;margin:10px 0;stroke:none;fill:#efdbab}
+#atlas text{font:12px "Microsoft YaHei";text-anchor:middle}
+#atlas g{cursor:pointer}
+#atlas g:hover rect{stroke-width:2;stroke:#ffedb4}
+#resetNote{color:#d1c6a7;letter-spacing:0;font-size:12px}
+#book header{position:sticky;top:-1px;z-index:1;background:#213c31;border-radius:12px;padding-left:6px}
+body #book{overscroll-behavior:contain}
+#receipts .row progress{height:8px}
+#atlas [data-zone]{cursor:pointer;pointer-events:all}
+#atlas [data-zone]:hover{stroke:#f9e3a1;stroke-width:1.5}
+#seeds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:12px 0}
+#book #pages #seeds button{padding:6px 1px;text-align:center;min-width:0;background:#ffffff08;border-radius:12px}
+#book #pages #seeds .on{background:#b592493b;border-color:#ffdd98;color:#ffdd98}
+#seeds img{display:block;height:44px;width:100%;object-fit:contain;filter:brightness(1.25)}
+#seeds small{display:block;font-size:11px}
+#pages .actionsLine button{padding:6px 10px}
+body.farm :is(#dayToggle,#wind,#scrub,#skyPanel,#months){display:none!important}
+body.farm #watch,body.farm #dial{cursor:pointer}
+body.farm #cycleToggle{cursor:pointer}
+#atlas path[data-zone]{pointer-events:all}
+body:not(.clean) #quick button.on,#move.on{color:#ffdf8c;background:#806538}
+#book #pages .actionsLine{flex-wrap:wrap}
+#pages #receipts .row small{font-size:11px}
+@media(max-width:510px){#seeds{grid-template-columns:repeat(2,minmax(0,1fr))}#seeds img{height:36px}}
+@media(max-height:480px){#seeds img,body.wide #seeds img{height:31px}#book #seeds{margin:5px 0}#seeds b{font-size:12px}}
+
+#pages progress{display:block;width:100%;height:5px;accent-color:#edbe69;margin-top:5px}
+#book::backdrop{background:#0e211b62}
+#choice{max-width:min(540px,95vw);z-index:7}
+#choice button{border:var(--fine);margin:2px}
+#choice #label{display:block}
+.farm #hint{bottom:calc(var(--base) + var(--icon)*.72 + 147px)}
+@media(pointer:coarse),(max-width:960px){
+ #modes{gap:5px}
+ #purse{margin:0;padding:1px}
+ #purse button{padding:8px;font-size:12px;height:36px}
+ #balance{font-size:15px}
+ .coin{width:16px;height:16px}
+ #purse .long,.farm:not(.wide) #modes strong,.farm:not(.wide) #modes b,body:not(.wide) #freeCount{display:none}
+ #coach,#saved{top:calc(var(--t) + 48px);max-width:var(--sw)}
+ #coach button,#saved button{padding:7px;font-size:12px}
+ #nextStep{white-space:normal}
+ #saved{left:var(--l)}
+ #book .row{font-size:13px}
+ body #book{padding:12px 15px;max-height:calc(var(--vhGame) - var(--t) - var(--b) - 10px)}
+ body #book button{min-height:38px}
+ body.wide #atlas{height:111px}
+ body:not(.wide).farm #modes{position:absolute;top:43px;left:0;background:#152d24db;padding:6px 9px}
+ body.farm:not(.wide) #deedKey{padding:4px}
+ body.farm:not(.wide) #deedKey svg{display:none}
+ body.farm:not(.wide) #coach{top:calc(var(--t) + 129px)}
+ body.farm:not(.wide) #bar #tools,body.farm:not(.wide):has(#styleBox:not([hidden])) #tune{bottom:calc(var(--b) + 142px)}
+ body.farm:not(.wide).guiding #hint{bottom:calc(var(--b) + 189px);white-space:normal}
+ body.farm.wide:has(#styleBox:not([hidden])) #tune{bottom:calc(var(--b) + 82px)}
+ body.farm #tray button{flex-basis:64px}
+ #tray .price{font-size:11px;line-height:15px}
+ .pin{padding:3px 5px;font-size:11px}
+ .pin img{width:20px;height:20px}
+ body #choice{max-width:var(--sw)}
+ body #choice button{font-size:12px}
+ body #saved{top:calc(var(--t) + 83px)}
+}
+@media(prefers-reduced-motion:reduce){.pin.ready :is(img,svg){animation:none}}
+#journey{position:fixed;inset:0;z-index:1000;background:radial-gradient(ellipse,#fff8e4 0,#d4dfce 60%,#80978e);color:#284d41;display:grid;place-items:center;font:24px KaiTi,serif;letter-spacing:.28em}
+#journey[hidden],body.clean #quick,body:not(.farm) :is(#quickSell,#quickSow),body #deedKey{display:none!important}
+#quick{position:fixed;z-index:5;left:var(--pad);top:calc(var(--base) + 60px);display:flex;gap:5px}
+#quick button{display:flex;align-items:center;gap:4px;background:linear-gradient(140deg,#294637f5,#13271ff2);box-shadow:0 3px 10px #182f2d33;border:1px solid #ead9a969;font-size:14px;min-height:39px;padding:6px 12px;border-radius:14px;white-space:nowrap;color:#fff2cf}
+#quick button:disabled{opacity:.78;color:#dddfca}
+#quickSell:not(:disabled){background:linear-gradient(140deg,#ffe7a8,#e0b267);color:#382812;border-color:#fff1c6;font-weight:bold}
+#quickSow:not(:disabled){background:linear-gradient(140deg,#d3eca1,#9ec686);color:#1e382b;border-color:#d9ecae;font-weight:bold}
+#quick svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+#book .gate{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+#book .gate button{min-width:0;border:1px solid #efd59d66;background:radial-gradient(ellipse at 50% 20%,#74917073,transparent 80%),#233a30;border-radius:16px;padding:14px 8px;text-align:center}
+#book .gate button:hover,#book .gate button.on{border-color:#ebcf88;background-color:#395646}
+#book .gate img{width:100%;height:95px;object-fit:contain;filter:brightness(1.14) drop-shadow(0 6px 6px #0003)}
+#book .gate em{display:block;font:21px KaiTi,serif;letter-spacing:.1em;margin:6px 0;color:#ffdfa0}
+#book .gate small{display:block}
+body #saved{top:calc(var(--base) + 107px)}
+body:has(.gate):has(#book[open]) :is(#saved,#coach,#quick,#markers){display:none!important}
+#seeds .seedLabel{font-size:14px;display:block;line-height:1.3;letter-spacing:.08em}
+#seeds button.on .seedLabel{color:#ffdf98}
+body.wide #seeds{grid-template-columns:repeat(4,minmax(0,1fr))}
+body #toast{max-width:80%;white-space:normal;text-align:center;pointer-events:none}
+body:has(dialog[open]) #toast{visibility:hidden}
+#book .gate button:focus-visible{outline:1px solid #ffdb91}
+#book .gate button:focus:not(:focus-visible){outline:none}
+body #quick{max-width:calc(var(--vwGame) - 16px);flex-wrap:wrap}
+@media(pointer:coarse),(max-width:960px){
+ body.wide #seeds img{height:29px}
+ body.wide #seeds .seedLabel{font-size:12px}
+ body.wide #book #pages #seeds button{padding:3px 0}
+ body.wide #book #pages #seeds small{white-space:nowrap;font-size:10px}
+ body.wide #book #pages #seeds{margin:6px 0}
+ body:not(.wide) #toast{top:calc(var(--t) + 140px)}
+ body.wide #toast{top:calc(var(--t) + 123px)}
+ body:not(.wide).farm #modes{width:max-content;white-space:nowrap;line-height:1.45}
+ body:not(.wide) #ledgerKey:after{content:'账房';font-size:11px}
+ body:not(.wide) #ledgerKey{padding:5px 7px}
+ body.narrow:not(.wide) #balance{font-size:13px}
+ body.narrow:not(.wide) #ledgerKey{padding:5px;gap:3px}
+ body.narrow:not(.wide) #purse .coin{display:none}
+ body:not(.wide) #pocket{max-width:calc(var(--sw) - 102px)}
+ body:not(.wide) #quick button{padding:5px 7px}
+ body:not(.wide) #quick{left:var(--l)}
+ body:not(.wide) #quick svg{display:none}
+ body:not(.wide) #coach{width:max-content;max-width:90%}
+ body.wide #hint{display:none!important}
+ body:not(.wide) #book .gate{gap:7px}
+ body:not(.wide) #book .gate button{padding:8px 2px}
+ body:not(.wide) #book .gate em{font-size:17px}
+ body:not(.wide) #book .gate small{font-size:11px}
+}
+@media(pointer:coarse),(max-width:960px){
+ #quick{left:var(--l);top:calc(var(--t) + 47px);gap:3px}
+ #quick button{font-size:12px;min-height:34px;padding:5px 8px;border-radius:11px}
+ #quick svg{width:16px;height:16px}
+ body.farm:not(.wide) #quick{top:calc(var(--t) + 87px)}
+ body #coach,body #saved{top:calc(var(--t) + 130px)}
+ body.wide #coach,body.wide #saved{top:calc(var(--t) + 88px)}
+ body.wide #book .gate img{height:65px}
+ body.smallStage #quick button{padding:5px 6px}
+ body.smallStage #quick svg{display:none}
+}
+body #size,body #choice{top:calc(var(--base) + 110px)}
+@media(pointer:coarse),(max-width:960px){
+ body.wide #size,body.wide #choice{top:calc(var(--t) + 88px);max-height:calc(var(--vhGame) - 103px)}
+ body:not(.wide) #size,body:not(.wide) #choice{top:calc(var(--t) + 131px);max-height:calc(var(--vhGame) - 144px)}
+}
+body:has(#choice:not([hidden]),#size:not([hidden])) #coach{display:none}
+#waypoint{position:fixed;transform:translate(-50%,-50%);background:#22453ce3;color:#ffdea0;border:1px solid #e4cf9566;border-radius:22px;padding:8px 12px;font-size:13px}
+body.farm.friends #bar button[data-nature]{position:relative}
+body.farm.friends #bar button[data-nature]::after{content:attr(data-nature);font-size:10px;line-height:14px;position:absolute;top:0;left:0;color:#ffe2a5;padding:1px 4px;border-radius:7px;background:#2f432de6}
+body.farm.friends #bar button[data-nature=观赏]::after{color:#aeeddf;background:#143f38d9}
+body.farm.friends #bar button[data-nature=相伴]::after{color:#ffd0a9;background:#784435e0}
+@media(pointer:coarse),(max-width:960px){body.farm.friends #bar button[data-nature]::after{top:0;left:0;font-size:9px;line-height:11px;padding:0 2px}}
+
+/* V1.22 • a single editing surface in both orientations */
+body #quick #organize{color:#ffdf99}
+#editDock,#moveDock,#editTitle{display:none}
+body:is(.editing,.carrying) :is(#quick,#bar,#watch,#seasons,#hint,nav,#saved,#coach,#markers,#waypoint,#pocket,#airBar,#skyPanel,#views,#musicPanel,#fold,aside,#months,#size){display:none!important}
+body.guiding:not(.clean):is(.carrying,.editing) #hint,body.editing #interact,body.carrying :is(#styleBox,#choice,#tune){display:none!important}
+body.editing #editDock,body.carrying #moveDock,body.editing #editTitle,body.carrying #editTitle{
+ display:flex;position:fixed;z-index:14;align-items:center;justify-content:center;gap:8px;
+ left:50%;transform:translateX(-50%);bottom:calc(var(--b,12px) + 8px);
+ background:linear-gradient(125deg,#254435f5,#122a24f7);box-shadow:0 6px 18px #0c211d40,inset 0 0 0 1px #f7d39459;
+ color:#ffefd0;border-radius:18px;padding:7px;white-space:nowrap;max-width:calc(var(--vwGame,100vw) - 12px)
+}
+body:is(.editing,.carrying) #editTitle{top:calc(var(--t,12px) + 6px);bottom:auto;padding:10px 18px;pointer-events:none;font-size:14px}
+#editTitle strong{letter-spacing:.1em;color:#ffda8b;font: bold 18px KaiTi,serif}
+#editTitle span{border-left:1px solid #ffe4a74f;padding-left:10px}
+#editTitle.bad span{color:#ffc4ac}
+:is(#editDock,#moveDock) button,body.editing #choice button{color:#ffeac3;border:1px solid #fae2ae50;border-radius:12px;background:#ffffff09;font-size:15px;min-height:42px;padding:6px 16px}
+:is(#editDock,#moveDock) button:hover,body.editing #choice button:hover{background:#ffda8529}
+:is(#editDock,#moveDock) button:disabled{opacity:.46}
+#moveDock #moveApply,#editDock #editDone,body.editing #choice #relocate{background:linear-gradient(#ffe4a8,#dcb574);color:#243529;border-color:#ffefc2;font-weight:bold}
+body.editing #choice #delete{color:#ffc9aa}
+body.editing #choice{top:auto;bottom:calc(var(--b,12px) + 78px);left:50%;transform:translateX(-50%);width:max-content;max-width:calc(var(--vwGame,100vw) - 14px);background:#172f28f5;text-align:center;border-radius:16px;z-index:13;padding:8px}
+body.editing #label{font-size:14px;color:#ffe6ad;line-height:1.6;padding:0 8px 4px}
+body.editing #styleBox{bottom:auto;top:calc(var(--t,12px) + 60px);max-height:calc(var(--vhGame,100vh) - 136px);overflow:auto}
+body.editing #tune{bottom:auto!important;top:calc(var(--t,12px) + 58px)}
+body.editing #toast,body.carrying #toast{top:calc(var(--t,12px) + 60px)}
+@media(pointer:coarse),(max-width:960px){
+ body:is(.editing,.carrying) #editTitle{font-size:12px;top:calc(var(--t) + 2px);padding:8px 12px}
+ #editTitle strong{font-size:15px}
+ body.editing #editDock,body.carrying #moveDock{bottom:var(--b);padding:5px;gap:5px}
+ body.editing #choice{bottom:calc(var(--b) + 58px);padding:4px}
+ body.editing #choice button{padding:4px 7px;font-size:13px;min-height:38px}
+ :is(#editDock,#moveDock) button{padding:5px 13px;min-height:40px;font-size:14px}
+ body.editing.tuning #choice{display:none!important}
+ body:not(.wide) #quick{gap:2px}
+ body.farm:not(.wide) #quick button{padding:4px 5px;letter-spacing:0}
+ body.farm.narrow #quick button{font-size:11px;padding:4px 3px}
+}
+
+body:not(.editing) #choice{
+ top:auto;left:50%;bottom:calc(var(--b,14px) + 10px);transform:translateX(-50%);width:max-content;max-width:calc(var(--vwGame) - 14px);text-align:center;background:#142d25f7;z-index:15;padding:9px 12px;border:1px solid #f5d8a878;border-radius:17px
+}
+body:not(.editing):has(#choice:not([hidden])) :is(#bar,#watch,#seasons,#hint,#fold){display:none!important}
+body:not(.editing).tuning #choice{display:none}
+body #choice #label{color:#ffe8b6;font-weight:600;margin:0 0 4px}
+body #choice #delete{color:#ffe7ce;background:#904734;border-color:#f7b98a88;font-weight:600}
+body #choice #delete:hover{background:#ad5d3b}
+body #choice #close{min-width:34px}
+body #choice button{min-height:39px}
+body:has(#atlas) #book{width:min(474px,calc(var(--vwGame) - 18px));padding:12px 17px}
+#book #pages #atlas{width:100%;height:auto;max-height:calc(var(--vhGame) - 228px);min-height:190px;background:transparent;margin:9px auto;display:block}
+#book #atlas [data-zone]:hover{stroke:none}
+#book #atlas text[data-zone]{pointer-events:all}
+#book #atlas path[data-zone]:hover{fill:#fff6ba24}
+.parcel>div{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.parcel b{color:#ffe0a1;letter-spacing:.1em;font-size:18px}
+.parcel span{font-size:13px;color:#e4d6ac}
+#book .parcel small{margin:4px 0 9px;display:block;color:#f0deb8}
+#book #pages .parcel button{flex:1;white-space:nowrap;padding:6px 8px}
+#book .parcel #buyLand{flex:1.6}
+#book .parcel #buyLand:disabled{opacity:.75}
+@media (max-height:510px),(max-width:510px){
+ body:not(.editing) #choice{padding:4px 6px}
+ body.wide:has(#atlas) #book{width:min(680px,calc(var(--vwGame) - 26px));padding:9px 14px}
+ body.wide #pages:has(#atlas){display:grid;grid-template-columns:55% 1fr;align-items:center;column-gap:12px}
+ body.wide #book #pages #atlas{grid-row:1/3;max-height:calc(var(--vhGame) - 90px);min-height:150px}
+ body.wide #book .parcel>div{flex-wrap:wrap}
+ body.wide #book .parcel button{flex-basis:96px}
+ body:not(.wide) #book:has(#atlas){padding:10px}
+ body.narrow #book .parcel small{font-size:12px}
+}
+
+ #choice.removal :is(#tidy,#interact,#spin,#relocate){display:none!important}
+ body #choice.removal #close{font-size:0;min-width:65px}
+ body #choice.removal #close:after{content:"取消";font-size:14px}
+ body #choice.removal #delete{min-width:145px}
+ #book #atlas rect[data-zone]:hover{stroke:#ffefb2}
+ 
+.chronicle .track{display:grid;grid-template-columns:7.3em 1fr 7.3em;align-items:center;gap:.4em;margin:.45em 0;font-size:clamp(12px,1.95vmin,15px)}
+.chronicle .track progress{width:100%;min-width:0;height:6px;accent-color:#e3b865}
+.chronicle .track em{text-align:right;font-variant-numeric:tabular-nums}
+.chronicle .done em{color:#bde2af!important}.chronicle .done progress{accent-color:#a8cb94}
+.chronicle .scrollNote{color:#ffe1a2!important;margin-top:.45em!important}
+.chronicle button,#lakeside,#journeyNotes{margin:.55em .3em .25em 0}
+.chronicle small{display:block;line-height:1.55}
 </style>
 <div id="saveAlert" role="status" hidden>本机存档不可用，请在手记中导出</div><div id="pocket"><button id="orientationKey">横屏</button><button id="clockKey" aria-label="时辰和天气">09:30</button><button id="seasonKey" aria-label="四季">春</button><button id="menuKey" aria-label="菜单">☰</button></div>
 <button id="tune">样式</button><button id="restoreUI">显示界面</button>
@@ -363,7 +650,20 @@ body #bar #tray button{scroll-snap-align:start}
 <button id="cycleToggle" title="开启或暂停四季轮转"><span id="seasonName">春</span><span id="seasonState">轮转</span></button>
 </div></section>
 
-<aside><b>云<br>溪</b><div><strong>溪山小筑</strong><small id="count"></small></div></aside>
+<aside><button id="modes" title="切换玩法" aria-label="切换玩法"><b>云<br>溪</b><div><strong>溪山小筑</strong><small id="count"></small></div></button>
+<div id="purse"><button id="ledgerKey" title="田园账房"><span class="coin"></span><span id="balance"></span><span class="long"> 文　账房</span></button><button id="deedKey"><svg viewBox="0 0 24 24"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"/></svg> 扩地</button></div>
+<span id="freeCount"></span></aside>
+<div id="journey" hidden></div>
+<button id="waypoint" hidden></button><div id="quick"><button id="journeyKey" title="切换地图与扩地">山河</button><button id="artKey">景致</button><button id="organize" title="整理院落 · 选取、搬移和回收">整理</button><button id="quickSell">收获</button><button id="quickSow">播种</button></div>
+<div id="editTitle" role="status"><strong id="editName"></strong><span id="editTip"></span></div>
+<div id="editDock"><button id="editUndo">撤销</button><button id="editRedo">重做</button><button id="editDone">完成整理</button></div>
+<div id="moveDock"><button id="moveCancel">取消</button><button id="moveRotate">转向</button><button id="moveApply">确认搬移</button></div>
+<div id="markers"></div>
+<div id="coach" hidden><button id="nextStep"></button><button id="skip" aria-label="跳过指引">跳过</button></div>
+<div id="saved" hidden><button id="backupKey">进度保存在本机 · 导出备份</button><button id="dismiss" aria-label="关闭提醒">×</button></div>
+<dialog id="book">
+<header><strong id="bookTitle"></strong><button class="closeBook" aria-label="关闭">×</button></header>
+<div id="pages"></div></dialog>
 <section id="styleBox" hidden>
 <header><strong id="styleTitle"></strong><span id="sizeRead"></span></header>
 <label>大小<input type="range" id="objSize" min=".45" max="2.15" step=".05"></label>
@@ -386,23 +686,25 @@ body #bar #tray button{scroll-snap-align:start}
 <div class="skyRow" id="periods"><button>早上</button><button>中午</button><button>下午</button><button>日落</button><button>夜晚</button></div>
 <div class="skyRow" id="skies"><button>晴日</button><button>细雨</button><button>飘雪</button><button>薄雾</button><button>雷雨</button><button>多云</button></div>
 <p>拖日月调时 · 长按云降雨 · 摇云打雷</p></section>
-<section id="months" hidden><button>自动轮转</button><button>春</button><button>夏</button><button>秋</button><button>冬</button></section><section id="size" hidden><span>半径　<span id="width">1.8</span></span><input id="radius" type="range" min=".8" max="4" step=".1" value="1.8"></section><section id="choice" hidden><span id="label"></span><button id="tidy" hidden>整理田地</button><button id="interact"></button><button id="spin">转向</button><button id="delete">移除</button><button id="close">×</button></section><footer id="bar"><div style="display:contents"><button id="fold" aria-expanded="true" aria-label="收起物件栏"><svg viewBox="0 0 24 24"><path d="M4 8l8 8 8-8"/></svg></button></div><div id="tabs"></div></footer><div id="hint"></div><div id="toast"></div>
+<section id="months" hidden><button>自动轮转</button><button>春</button><button>夏</button><button>秋</button><button>冬</button></section><section id="size" hidden><span>半径　<span id="width">1.8</span></span><input id="radius" type="range" min=".8" max="4" step=".1" value="1.8"></section><section id="choice" hidden><span id="label"></span><button id="tidy" hidden>整理田地</button><button id="interact"></button><button id="relocate">搬移</button><button id="spin">转向</button><button id="delete">移除</button><button id="close">×</button></section><footer id="bar"><div style="display:contents"><button id="fold" aria-expanded="true" aria-label="收起物件栏"><svg viewBox="0 0 24 24"><path d="M4 8l8 8 8-8"/></svg></button></div><div id="tabs"></div></footer><div id="hint"></div><div id="toast" role="status"></div>
 <dialog id="help">
 <header><strong>营造手记</strong><button id="closeHelp" aria-label="回到溪谷" onclick="this.closest('dialog').close()">×</button></header>
-<p id="phoneHelp">右上角可切换横竖屏。单指平移，双指缩放，轻点放置。挖湖、种花可拖动。横滑物件栏查看更多，点四向箭头退出工具。横屏可点下箭头收起物件栏。</p>
+<p><span id="saveMode"></span> · 仅在本机自动保存。清除网站数据会丢失进度，请定期导出。<button id="growthKey">家园手记</button> <button id="changeMode">切换玩法</button></p>
+<p id="phoneHelp">右上角可切换横竖屏。单指平移，双指缩放，轻点放置。挖湖、种花可拖动。横滑物件栏查看更多，点四向箭头临时移景。横屏可点下箭头收起物件栏。</p>
 <div class="actions"><button id="exportSave">导出存档</button><button id="importSave">导入存档</button><button id="legacy">读取旧版存档</button></div>
 <input hidden id="saveFile" type="file" accept=".json,application/json">
 <output id="saveInfo" role="status"></output><button id="acceptSave" class="on" hidden>确认载入</button>
 <details><summary>游玩指南</summary>
-<p>进度自动保存在当前浏览器，换设备前请导出存档。点时钟调节昼夜和天气，点季节切换或轮转四季。缩到最远可以拨云、吹风、聚云和布雾，按住云朵降雨，拖动两团云碰撞打雷。<br>
-在营造中先点起点，再点转角或终点修建围墙。山水里挖湖，草木里种荷花。选草木后可调样式。农事先开垦，再选种子点空田播种，20 秒后收获。选取田块可整理相邻田地。<br>
+<p>空手长按物件约半秒可免费搬移，直接划动仍控制镜头。松手后点地微调，再确认或取消。双指操作取消预览。点「整理」可直接拖动物件，拖空地移景，轻点可调整或回收。田间作物与产物照常生长。回收建筑、草木和装饰返八成，观赏与相伴生灵返七成，田地、养殖返五成，种子不退。刚放错可撤销。</p>
+<p>进度自动保存在当前浏览器，换设备前请导出存档。左上玩法名切换模式，地名可游历两地。经营随时往返，自由造景在取得镜湖图卷后开放镜湖。经营模式点时钟查看节气与预报，五天一季。冬天可播土豆和胡萝卜，冰封时草鱼越冬。自由造景点时钟调节昼夜和天气，点季节切换或轮转四季。缩到最远可以拨云、吹风、聚云和布雾，按住云朵降雨，拖动两团云碰撞打雷。<br>
+在营造中先点起点，再点转角或终点修建围墙。山水里挖湖，草木里种荷花。选草木后可调样式。农事可按方格拖动开垦，选种子点空田播种。自由建造 20 秒成熟。经营点播种为当前地图选种，收获可一键收售两地。点铜钱看账房、地契和鱼塘。鸡鸭产蛋，黄牛产奶，自挖池塘点水面放草鱼苗。移除产出中的物件会放弃待收产物。选取田块可整理相邻田地。<br>
 生灵中的锦鲤成对放养。打开喇叭，退出工具后点动物听叫声。音符单独控制《溪山听晚》。<br>
-电脑操作 · 右键取消或拖动平移，滚轮缩放，V 切视角，R 旋转，Esc 退出。Ctrl+Z 撤销，Ctrl+Y 重做。自由环绕时空手拖动可调角度。</p></details>
+电脑操作 · 中键或右键拖动平移，空手在常规视角也可拖动，右键单击取消，滚轮指向缩放，V 切视角，R 旋转，Esc 退出。Ctrl+Z 撤销，Ctrl+Y 重做。自由环绕时空手拖动可调角度。</p></details>
 <div class="actions"><button id="reset">恢复初景</button><button id="demo">布置示例</button><button id="blank">清空布置</button></div>
-<small>替换布置后，本次游戏内可撤销。</small>
+<small id="resetNote">替换布置后，本次游戏内可撤销。</small>
 </dialog>
 
-<script>window.addEventListener('error',function(e){if(e.target&&e.target.tagName==='SCRIPT'&&document.getElementById('boot')){document.getElementById('bootText').textContent='游戏文件未能加载，请检查网络后重试';document.getElementById('retry').hidden=false}},true)</script><script src="./valley-8bc01450e35e.js"></script></html>
+<script>window.addEventListener('error',function(e){if(e.target&&e.target.tagName==='SCRIPT'&&document.getElementById('boot')){document.getElementById('bootText').textContent='游戏文件未能加载，请检查网络后重试';document.getElementById('retry').hidden=false}},true)</script><script src="./valley-e929dc929efa.js"></script></html>
 
 
 
